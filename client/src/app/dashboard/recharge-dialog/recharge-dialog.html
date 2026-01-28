@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>Self Recharge</h2>
+<mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Amount</mat-label>
+        <input matInput type="number" [(ngModel)]="amount" placeholder="Enter amount">
+        <mat-icon matSuffix>attach_money</mat-icon>
+    </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" [disabled]="!amount || amount <= 0" (click)="onRecharge()">
+        Recharge
+    </button>
+</mat-dialog-actions>
